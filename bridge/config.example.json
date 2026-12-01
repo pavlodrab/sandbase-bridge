@@ -8,5 +8,8 @@
   "cooldown_429_s": 60,
   "cooldown_5xx_s": 20,
   "request_timeout_s": 600,
-  "retries": 4
+  "retries": 4,
+  "model_map": {
+    "deepseek/deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash:free"
+  }
 }

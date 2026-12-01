@@ -30,6 +30,7 @@ DEFAULTS = {
     "cooldown_5xx_s": 20,
     "request_timeout_s": 600,
     "retries": 4,
+    "model_map": {"deepseek/deepseek-v4.1-flash": "deepseek/deepseek-v4.1-flash:free"},
 }
 
 HOP = {"connection", "keep-alive", "transfer-encoding", "te", "trailer",
@@ -140,6 +141,16 @@ async def proxy(request: web.Request) -> web.StreamResponse:
             return web.json_response({"error": {"message": "invalid bridge key", "type": "auth_error"}}, status=401)
 
     body = await request.read() if request.method in ("POST", "PUT", "PATCH") else None
+    if body and "json" in (request.headers.get("Content-Type") or ""):
+        try:
+            j = json.loads(body)
+            model = j.get("model")
+            mapped = cfg.get("model_map", {}).get(model)
+            if mapped:
+                j["model"] = mapped
+                body = json.dumps(j).encode()
+        except Exception:
+            pass
     tried = set()
     last_status, last_body = 502, b'{"error":{"message":"no upstream attempt","type":"bridge_error"}}'
     started = time.time()

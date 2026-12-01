@@ -47,6 +47,15 @@ pip install -r requirements.txt
 python3 server.py                      # http://127.0.0.1:12062
 ```
 
+## Free-модель
+
+У SandBase есть отдельная бесплатная модель `deepseek/deepseek-v4.1-flash:free`
+($0, 30 запросов/мин на аккаунт). Она работает только на аккаунтах с
+ненулевым балансом; на нулевых API отвечает `402 insufficient credit`.
+Шлюз по умолчанию маппит платный `deepseek/deepseek-v4.1-flash` на free-вариант
+(`config.json` → `model_map`), чтобы кредит не тратился. При 429 ключ уходит
+в кулдаун, запрос уходит на следующий аккаунт.
+
 ## Клиент
 
 ```bash
