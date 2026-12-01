@@ -208,9 +208,11 @@ def main():
             log(f"  KEY {key[:16]}… models={st}/{n} chat={chat}")
             rec = {"email": email, "key": key, "base": f"{API}/v1",
                    "models_status": st, "models_count": n, "chat_status": chat}
-            with open(OUT, "a", encoding="utf-8") as f:
+            # с кредитом -> рабочий пул, без кредита -> архив (никуда не идёт)
+            dst = OUT if chat == 200 else OUT.parent / "archive.jsonl"
+            with open(dst, "a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            os.chmod(OUT, 0o600)
+            os.chmod(dst, 0o600)
         except Exception as exc:  # noqa: BLE001
             log("  ERROR:", type(exc).__name__, str(exc)[:160])
         finally:
