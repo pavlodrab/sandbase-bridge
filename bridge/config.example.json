@@ -1,0 +1,12 @@
+{
+  "listen": "127.0.0.1:12062",
+  "keys_file": "keys.jsonl",
+  "api_key": "",
+  "upstream": "https://api.sandbase.ai",
+  "cooldown_401_s": 3600,
+  "cooldown_402_s": 1800,
+  "cooldown_429_s": 60,
+  "cooldown_5xx_s": 20,
+  "request_timeout_s": 600,
+  "retries": 4
+}
