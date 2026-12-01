@@ -1,0 +1,17 @@
+{
+  "listen": "127.0.0.1:12063",
+  "keys_file": "keys.jsonl",
+  "api_keys": [
+    "sk-free-change-me"
+  ],
+  "upstream": "https://api.sandbase.ai",
+  "free_model": "deepseek/deepseek-v4.1-flash:free",
+  "key_rpm": 30,
+  "rpm_window_s": 60,
+  "max_wait_s": 5,
+  "cooldown_401_s": 3600,
+  "cooldown_402_s": 1800,
+  "cooldown_429_s": 65,
+  "cooldown_5xx_s": 20,
+  "request_timeout_s": 600
+}
